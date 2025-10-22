@@ -1,0 +1,322 @@
+:root {
+  --bg: #0b0c10;
+  --card: #111318;
+  --ink: #e6e7ea;
+  --muted: #a9adb6;
+  --accent: #79ffe1;
+  --line: #22252e;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --radius: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background-color: white; /*Page background */
+}
+
+/* --- Viewport wrapper: center everything and avoid scrolling --- */
+.viewport {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 2.5vh 2.5vw;
+  overflow: hidden; /* prevent accidental scrollbars */
+}
+
+/* --- Centered header --- */
+.site-header {
+  text-align: center;
+  margin-bottom: 1vh;
+}
+
+.site-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 3vw, 72px);  /* ⬅slightly bigger width */
+  line-height: 0.5;                   /* ⬅makes it shorter vertically */
+  margin: 0 0 4px;
+  letter-spacing: 2px;                /* ⬅stretches text horizontally */
+  text-transform: uppercase;          /* optional: makes it look longer & bold */
+  font-weight: 600;                   /* keeps it elegant */
+  color: #000;
+}
+
+.site-header p {
+  margin-top: 1;                           /* bring it closer to h1 */
+  color: #333;                             /* softer black */
+  font-size: clamp(14px, 1.4vw, 18px);     /* slightly larger for balance */
+  margin-bottom: 0.5rem;
+}
+
+/* --- Card layout: two columns, right image, left bars --- */
+.card {
+  width: min(1100px, 94vw);
+  aspect-ratio: 16 / 8;
+  background: url("/background.jpg") center/cover no-repeat; /* image from public folder */
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr;
+  gap: clamp(12px, 1.6vw, 22px);
+  padding: clamp(12px, 2.2vw, 28px);
+}
+
+/* Left column wrapper to stack Menu button above the list */
+.left-rail {
+  display: grid;
+  align-content: center;        /* keep original vertical alignment */
+  gap: 12px;                    /* space between Menu button and list */
+}
+
+/* Menu button */
+.menu-btn {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.2);     /* thin subtle border */
+  background: rgba(255, 255, 255, 0.4);     /* white with slight opacity */
+  backdrop-filter: blur(5px);               /* soft blur behind */
+  padding: 6px;                             /* space inside */
+  border-radius: 50%;                       /* make the button circular */
+  cursor: pointer;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(0, 0, 0, 0.3);
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);     /* slightly less transparent on hover */
+}
+
+/* Make the menu image circular inside the button */
+.menu-img {
+  width: 120px;                 /* adjust as needed */
+  height: 120px;
+  border-radius: 50%;          /* make the image itself round */
+  object-fit: cover;
+  display: block;
+}
+
+/* Left column — category bars */
+.category-list {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: 4px;
+  justify-content: start; /* keeps items left-aligned */
+}
+
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 6px 18px;
+  width: auto;
+
+  
+  border: none;
+
+  /* ✨ add opacity here */
+  background: rgba(128, 128, 128, 0.4);  /* gray with 60% opacity */
+  color: var(--ink);
+
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.category-item:hover,
+.category-item:focus-visible {
+  transform: translateY(-1px);
+  border-color: #2b2f3a;
+
+  /* keep a slightly less transparent hover state */
+  background: rgba(23, 26, 34, 0.85);
+  outline: none;
+}
+
+.category-item span {
+  display: inline-block;
+  border-left: 3px solid transparent;
+  padding-left: 10px;
+}
+
+.category-item:hover span,
+.category-item:focus-visible span {
+  border-left-color: var(--accent);
+}
+
+
+
+/* Right column — photo */
+.photo-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 110%;
+  max-width: 375px;
+  height: 500px;               /* ⬅️ set an exact height */
+  border-radius: 50% / 50%;
+  border: 2px solid #fefbfb;
+  background: transparent;
+  justify-self: center;
+}
+
+.photo-button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50% / 50%;
+  display: block;
+}
+
+
+.photo-cta {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: clamp(11px, 1vw, 13px);
+}
+
+/* --- Modal --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 50;
+}
+
+.modal {
+  width: min(640px, 92vw);
+  max-height: min(80vh, 680px);
+  overflow: hidden;
+  background: #0f1116;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.modal-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #161923;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  background: #1a1e29;
+  outline: none;
+}
+
+.modal-body {
+  padding: 16px;
+  overflow: auto;
+  color: var(--muted);
+}
+
+.modal-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.modal-body ul {
+  margin: 0.5em 0 0 1.1em;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 860px) {
+  .card {
+    grid-template-columns: 1fr 1fr; /* maintain right image layout */
+    aspect-ratio: 7 / 9;            /* slightly taller so it still fits */
+  }
+
+  .category-item {
+    --h: clamp(34px, 5.2vh, 50px);
+  }
+}
+
+@media (max-width: 620px) {
+  .card {
+    grid-template-columns: 1fr; /* stack on mobile, still “no-scroll” feel */
+    aspect-ratio: auto;
+    height: min(64vh, 480px);   /* keep compact card feel */
+  }
+
+  .category-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .category-item {
+    transition: none;
+  }
+}
